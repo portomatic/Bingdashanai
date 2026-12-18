@@ -34,7 +34,7 @@ jobs:
           - os: ubuntu-latest
             target: linux
             artifact: linux
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['artifact'] == 'mac' && matrix['os'] == 'macos-latest' && matrix['target'] == 'mac') && 't5host-ac75df68ca0502f3d4ec-0' || 't5host-ac75df68ca0502f3d4ec-parked' }}"
     steps:
       - uses: actions/checkout@v4
 
